@@ -36,7 +36,7 @@ public class ModEvents {
                 if (!AiConfig.online()) { src.sendFailure(Component.literal("Not configured: " + AiConfig.status())); return 0; }
                 ok(src, "Testing connection...");
                 var server = src.getServer();
-                AiClient.chat("Reply with exactly this JSON: {\"say\":\"ok\"}", List.of(new String[]{"user", "ping"})).whenComplete((r, err) -> server.execute(() -> {
+                AiClient.chat("Reply with exactly this JSON: {\"say\":\"ok\"}", java.util.Collections.singletonList(new String[]{"user", "ping"})).whenComplete((r, err) -> server.execute(() -> {
                     if (err != null) { Throwable t = err.getCause() != null ? err.getCause() : err; src.sendFailure(Component.literal("Connection FAILED: " + t.getMessage())); }
                     else ok(src, "Connection OK (" + AiConfig.PROVIDER.get() + " / " + AiConfig.MODEL.get() + ")");
                 }));
